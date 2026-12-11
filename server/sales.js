@@ -27,7 +27,7 @@ try {
   await writeFile(salesPath, lines.join('\n') + '\n');
   console.log(`${salesPath}에 매출 요약을 썼습니다`);
 } catch (err) {
-  if (err.code    === 'ENOENT') {
+  if (err.code === 'ENOENT') {
     console.log(`파일이 없습니다 — ${err.path}`);
   } else {
     throw err; // 생각하지 못한 오류는 다시 던짐
