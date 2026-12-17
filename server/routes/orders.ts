@@ -20,7 +20,7 @@ const withItems = {
 // ① 주문 목록 — GET /orders
 router.get('/', async (req, res) => {
   const orders = await Order.findAll({
-    include: [withItems],
+    include: withItems,
     order: [['id', 'ASC'], [OrderItem, 'id', 'ASC']],
   });
   res.json({ data: orders });
