@@ -33,7 +33,7 @@ router.get('/:id', async (req, res) => {
 
 // ③ 메뉴 값 고치기 — PATCH /menus/1 (로그인 필요)
 router.patch('/:id', requireAuth, async (req, res) => {
-  const menu = await Menu.findByPk(req.params.id);
+  const menu = await Menu.findByPk(Number(req.params.id));
   if (!menu) {
     return res.status(404).json({
       error: { message: '메뉴를 찾을 수 없습니다' },
