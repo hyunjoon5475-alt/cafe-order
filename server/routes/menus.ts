@@ -22,7 +22,7 @@ router.get('/', async (req, res) => {
 
 // ② 메뉴 하나 — GET /menus/2
 router.get('/:id', async (req, res) => {
-  const menu = await Menu.findByPk(req.params.id);
+  const menu = await Menu.findByPk(Number(req.params.id));
   if (!menu) {
     return res.status(404).json({
       error: { message: '메뉴를 찾을 수 없습니다' },
