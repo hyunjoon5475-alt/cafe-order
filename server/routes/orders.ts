@@ -74,9 +74,7 @@ router.post('/', requireAuth, async (req, res) => {
 // ③ 주문 취소 — DELETE /orders/3 (로그인 필요 — 내 주문만)
 router.delete('/:id', requireAuth, async (req, res) => {
   const order = await Order.findByPk(Number(req.params.id));
-  if (!order) {
-    throw httpError(404, '주문을 찾을 수 없습니다');
-  }
+  if (!order) throw httpError(404, '주문을 찾을 수 없습니다');
   if (order.user_id !== req.user!.id) {
     throw httpError(403, '내 주문만 취소할 수 있습니다');
   }
